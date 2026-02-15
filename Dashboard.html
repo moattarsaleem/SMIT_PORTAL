@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Saylani Campus Portal</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        :root {
+            --saylani-green: #2e7d32;
+            --light-green: #e8f5e9;
+            --blue-btn: #3b71ca;
+            --soft-shadow: 0 10px 40px rgba(0,0,0,0.06);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+            color: #334155;
+            margin: 0;
+        }
+
+        .bg-wave {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -1;
+            background: linear-gradient(150deg, #88cc8e 60%, #fcfcfc 40%);
+            overflow: hidden;
+        }
+        .wave-shape {
+            position: absolute;
+            bottom: -10%; left: -10%;
+            width: 80%; height: 60%;
+            background: #84e4b2;
+            border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%;
+            opacity: 0.5;
+            filter: blur(80px);
+        }
+
+     
+        .full-page {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 40px 0;
+        }
+
+        .login-card {
+            background: white;
+            border-radius: 24px;
+            padding: 45px;
+            box-shadow: var(--soft-shadow);
+            border: none;
+        }
+
+        .role-selector {
+            background: #f1f5f9;
+            padding: 5px;
+            border-radius: 12px;
+            display: flex;
+            margin-bottom: 25px;
+        }
+        .role-btn {
+            flex: 1;
+            border: none;
+            padding: 10px;
+            border-radius: 10px;
+            font-weight: 500;
+            background: transparent;
+            color: #64748b;
+            transition: 0.3s;
+        }
+        .role-btn.active {
+            background: white;
+            color: #1e293b;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+
+        .dashboard-container {
+            background: white;
+            border-radius: 24px;
+            box-shadow: var(--soft-shadow);
+            overflow: hidden;
+            display: flex;
+            min-height: 600px;
+        }
+
+        .sidebar {
+            width: 240px;
+            background: #eefdf3;
+            padding: 20px;
+        }
+        .nav-link-custom {
+            display: flex;
+            align-items: center;
+            padding: 12px 15px;
+            border-radius: 10px;
+            color: #3d493f;
+            text-decoration: none;
+            margin-bottom: 5px;
+            font-weight: 500;
+        }
+        .nav-link-custom.active {
+            background: var(--saylani-green);
+            color: white;
+        }
+        .nav-link-custom i { margin-right: 12px; font-size: 1.1rem; }
+
+        .stat-box {
+            background: white;
+            border: 1px solid #f1f5f9;
+            border-radius: 16px;
+            padding: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.02);
+        }
+        .stat-icon {
+            width: 35px; height: 35px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center; justify-content: center;
+            margin-bottom: 10px;
+        }
+
+        .activity-table td { padding: 18px 10px; vertical-align: middle; }
+        .badge-status {
+            padding: 6px 14px;
+            border-radius: 8px;
+            font-weight: 500;
+            font-size: 0.85rem;
+        }
+        .pending { background: #fef9c3; color: #854d0e; }
+        .matching { background: #e0e7ff; color: #3730a3; }
+        .resolved { background: #dcfce7; color: #166534; }
+
+        
+        .btn-blue { background: var(--blue-btn); color: white; border-radius: 10px; padding: 12px; font-weight: 600; }
+        .btn-blue:hover { background: #2a5bb0; color: white; }
+        .btn-outline-google { border: 1px solid #e2e8f0; border-radius: 10px; padding: 10px; width: 100%; background: white; }
+        
+        .action-btn {
+            border: none; border-radius: 10px; padding: 12px 20px; font-weight: 500; font-size: 0.9rem; display: flex; align-items: center; gap: 8px;
+        }
+        .btn-report { background: var(--saylani-green); color: white; }
+        .btn-complaint { background: white; border: 1px solid #dcfce7; color: #2e7d32; }
+        .btn-event { background: white; border: 1px solid #ffedd5; color: #9a3412; }
+
+     
+        .admin-card { background: white; border-radius: 20px; box-shadow: var(--soft-shadow); padding: 30px; }
+        .urgency-dot { width: 12px; height: 12px; border-radius: 50%; display: inline-block; margin-right: 8px; }
+        .notif-sidebar { background: #1e293b; color: white; border-radius: 24px; padding: 0; overflow: hidden; height: fit-content; }
+        .notif-header { background: #334155; padding: 20px; display: flex; justify-content: space-between; align-items: center; }
+        .notif-item { background: white; margin: 15px; padding: 15px; border-radius: 15px; color: #334155; display: flex; gap: 15px; align-items: start; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        .icon-circle { width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+
+       .custom-shadow { 
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05); 
+        }
+        .main-icon-box {
+            background-color: #2d7a4d;
+            width: 45px;
+            height: 45px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 6px;
+            color: white;
+            font-size: 1.25rem;
+        }
+        .stat-card {
+            background: white;
+            border: 1px solid #f1f5f9;
+            border-radius: 12px;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        .stat-label {
+            font-size: 11px;
+            color: #94a3b8;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 2px;
+        }
+        .stat-value {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: #1e293b;
+            margin-bottom: 0;
+        }
+        /* Notification Panel Styles */
+        .notif-panel {
+            background: white;
+            border-radius: 1.25rem;
+            overflow: hidden;
+            border: 1px solid #f1f5f9;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        .notif-header {
+            background-color: #343a40;
+            color: white;
+            padding: 1.25rem;
+        }
+        .notif-item {
+            padding: 1rem 1.25rem;
+            display: flex;
+            gap: 1rem;
+            border-bottom: 1px solid #f8fafc;
+            transition: 0.2s;
+            cursor: pointer;
+        }
+        .notif-item:hover {
+            background-color: #f8fafc;
+        }
+        .notif-icon-circle {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        /* Table Styles */
+        .table thead th {
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: #94a3b8;
+            border-bottom-width: 1px;
+            background-color: #f8fafc;
+            padding: 1rem;
+        }
+        .table tbody td {
+            padding: 1rem;
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: #475569;
+        }
+        .status-badge {
+            font-size: 10px;
+            font-weight: 700;
+            padding: 5px 12px;
+            border-radius: 4px;
+        }
+        </style> 
+</head>
+<body>
+
+    <div class="bg-wave">
+        <div class="wave-shape"></div>
+    </div>
+
+<section class="full-page container">
+        <div class="dashboard-container w-100">
+            <div class="sidebar d-none d-md-block">
+                
+                <nav>
+                    <a href="#" class="nav-link-custom active"><i class="bi bi-grid-fill"></i> Dashboard</a>
+                    <a href="#" class="nav-link-custom"><i class="bi bi-search"></i> Lost & Found</a>
+                    <a href="#" class="nav-link-custom"><i class="bi bi-chat-left-text"></i> Complaints</a>
+                    <a href="#" class="nav-link-custom"><i class="bi bi-people"></i> Volunteers</a>
+                    <a href="#" class="nav-link-custom"><i class="bi bi-bell"></i> Notifications</a>
+                </nav>
+            </div>
+
+            <div class="flex-grow-1 p-4 p-lg-5">
+                <h4 class="fw-bold mb-4">Lost & Found Report</h4>
+                
+                <div class="row g-3 mb-5 text-center">
+                    <div class="col-6 col-md-3">
+                        <div class="stat-box">
+                            <div class="stat-icon bg-primary-subtle text-primary"><i class="bi bi-file-text"></i></div>
+                            <p class="small text-muted mb-1">Total Reports</p>
+                            <h3 class="fw-bold mb-0">128</h3>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <div class="stat-box">
+                            <div class="stat-icon bg-danger-subtle text-danger"><i class="bi bi-exclamation-triangle"></i></div>
+                            <p class="small text-muted mb-1">Active Complaints</p>
+                            <h3 class="fw-bold mb-0">5</h3>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <div class="stat-box">
+                            <div class="stat-icon bg-success-subtle text-success"><i class="bi bi-check-circle"></i></div>
+                            <p class="small text-muted mb-1">Items Matched</p>
+                            <h3 class="fw-bold mb-0">12</h3>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <div class="stat-box">
+                            <div class="stat-icon bg-warning-subtle text-warning"><i class="bi bi-calendar-event"></i></div>
+                            <p class="small text-muted mb-1">Events Registered</p>
+                            <h3 class="fw-bold mb-0">8</h3>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card border-0 shadow-sm rounded-4 p-4">
+                    <h5 class="fw-bold mb-4">Recent Activity</h5>
+                    <div class="table-responsive">
+                        <table class="table activity-table">
+                            <tbody>
+                                <tr>
+                                    <td><i class="bi bi-phone me-3 text-secondary"></i> Phone</td>
+                                    <td class="text-muted"><i class="bi bi-calendar3 me-2"></i> Despatched</td>
+                                    <td><span class="badge-status pending">Pending</span></td>
+                                </tr>
+                                <tr>
+                                    <td><i class="bi bi-backpack me-3 text-secondary"></i> Backpack</td>
+                                    <td class="text-muted"><i class="bi bi-calendar3 me-2"></i> Resolved</td>
+                                    <td><span class="badge-status resolved">Resolved</span></td>
+                                </tr>
+                                <tr>
+                                    <td><i class="bi bi-wallet2 me-3 text-secondary"></i> Wallet</td>
+                                    <td class="text-muted"><i class="bi bi-calendar3 me-2"></i> Processed</td>
+                                    <td><span class="badge-status matching">Matching</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="d-flex flex-wrap gap-3 mt-5">
+                    <button class="action-btn btn-report"><i class="bi bi-plus-lg"></i> Report Lost Item</button>
+                  <a href="lost & found reports.html"><button class="action-btn btn-complaint"><i class="bi bi-calendar-check"></i> Submit Complaint</button></a>  
+                    <button class="action-btn btn-event"><i class="bi bi-megaphone"></i> Register for Event</button>
+                </div>
+            </div>
+        </div>
+    </section> 
+        
+    </body>

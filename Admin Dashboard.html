@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Bootstrap Version</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+            body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+            color: #334155;
+            margin: 0;
+        }
+
+        .bg-wave {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -1;
+            background: linear-gradient(150deg, #88cc8e 60%, #fcfcfc 40%);
+            overflow: hidden;
+        }
+        .wave-shape {
+            position: absolute;
+            bottom: -10%; left: -10%;
+            width: 80%; height: 60%;
+            background: #84e4b2;
+            border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%;
+            opacity: 0.5;
+            filter: blur(80px);
+        }
+
+        .custom-shadow { 
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05); 
+        }
+        .main-icon-box {
+            background-color: #2d7a4d;
+            width: 45px;
+            height: 45px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 6px;
+            color: white;
+            font-size: 1.25rem;
+        }
+        .stat-card {
+            background: white;
+            border: 1px solid #f1f5f9;
+            border-radius: 12px;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        .stat-label {
+            font-size: 11px;
+            color: #94a3b8;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 2px;
+        }
+        .stat-value {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: #1e293b;
+            margin-bottom: 0;
+        }
+        /* Notification Panel Styles */
+        .notif-panel {
+            background: white;
+            border-radius: 1.25rem;
+            overflow: hidden;
+            border: 1px solid #f1f5f9;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        .notif-header {
+            background-color: #343a40;
+            color: white;
+            padding: 1.25rem;
+        }
+        .notif-item {
+            padding: 1rem 1.25rem;
+            display: flex;
+            gap: 1rem;
+            border-bottom: 1px solid #f8fafc;
+            transition: 0.2s;
+            cursor: pointer;
+        }
+        .notif-item:hover {
+            background-color: #f8fafc;
+        }
+        .notif-icon-circle {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        /* Table Styles */
+        .table thead th {
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: #94a3b8;
+            border-bottom-width: 1px;
+            background-color: #f8fafc;
+            padding: 1rem;
+        }
+        .table tbody td {
+            padding: 1rem;
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: #475569;
+        }
+        .status-badge {
+            font-size: 10px;
+            font-weight: 700;
+            padding: 5px 12px;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body 
+class="py-4 py-md-5">
+
+<div class="bg-wave">
+        <div class="wave-shape"></div>
+    </div>
+
+    <div class="container-xl">
+        <div class="row g-4">
+            
+            <div class="col-lg-8">
+                
+                <div class="d-flex align-items-center gap-3 mb-4">
+                    <div class="main-icon-box shadow-sm">
+                        <i class="fa-solid fa-list-check"></i>
+                    </div>
+                    <h1 class="h3 fw-bold text-dark m-0">Admin Dashboard</h1>
+                </div>
+
+                <div class="row g-3 mb-4">
+                    <div class="col-sm-6">
+                        <div class="stat-card custom-shadow">
+                            <i class="fa-solid fa-user-group fa-2x text-success opacity-75"></i>
+                            <div>
+                                <p class="stat-label">Total Users</p>
+                                <h2 class="stat-value">540</h2>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="stat-card custom-shadow">
+                            <i class="fa-solid fa-star fa-2x text-danger opacity-75"></i>
+                            <div>
+                                <p class="stat-label">Open Complaints</p>
+                                <h2 class="stat-value">12</h2>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="stat-card custom-shadow">
+                            <i class="fa-solid fa-briefcase fa-2x text-success opacity-75"></i>
+                            <div>
+                                <p class="stat-label">Lost Items Pending</p>
+                                <h2 class="stat-value">6</h2>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="stat-card custom-shadow">
+                            <i class="fa-solid fa-users fa-2x text-success opacity-75"></i>
+                            <div>
+                                <p class="stat-label">Active Volunteers</p>
+                                <h2 class="stat-value">24</h2>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card border-0 custom-shadow rounded-3 overflow-hidden">
+                    <div class="card-header bg-white p-4 border-0">
+                        <h5 class="fw-bold text-dark m-0">Complaints Management</h5>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table mb-0 align-middle">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Item</th>
+                                    <th>Category</th>
+                                    <th>Location</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>500</td>
+                                    <td>Desk Micher</td>
+                                    <td>Complaints</td>
+                                    <td><span class="status-badge bg-success text-white shadow-sm">Resolved</span></td>
+                                </tr>
+                                <tr>
+                                    <td>502</td>
+                                    <td>Muag Npben</td>
+                                    <td>Section</td>
+                                    <td><span class="status-badge bg-warning text-white shadow-sm">In Process</span></td>
+                                </tr>
+                                <tr>
+                                    <td>505</td>
+                                    <td>Waore Fandly</td>
+                                    <td>Point</td>
+                                    <td><span class="status-badge bg-primary text-white shadow-sm">Received</span></td>
+                                </tr>
+                                <tr>
+                                    <td>508</td>
+                                    <td>New Leads</td>
+                                    <td>Lost & Found</td>
+                                    <td><span class="status-badge text-white shadow-sm" style="background-color: #1a5934;">Settled</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4">
+                <div class="notif-panel h-100">
+                    <div class="notif-header d-flex justify-content-between align-items-center">
+                        <div class="d-flex align-items-center gap-2">
+                            <div class="bg-white rounded p-1" style="width: 24px; height: 24px; display: flex; align-items: center; justify-content: center;">
+                                <i class="fa-solid fa-heart text-danger small"></i>
+                            </div>
+                            <span class="fw-bold tracking-wide">Notifications</span>
+                        </div>
+                        <div class="position-relative">
+                            <i class="fa-solid fa-bell text-secondary fs-5"></i>
+                            <span class="position-absolute top-0 start-100 translate-middle p-1 bg-danger border border-dark rounded-circle" style="margin-left: -5px;"></span>
+                        </div>
+                    </div>
+
+                    <div class="py-2">
+                        <div class="notif-item">
+                            <div class="notif-icon-circle bg-warning bg-opacity-10 text-warning border border-warning border-opacity-25">
+                                <i class="fa-solid fa-scale-balanced small"></i>
+                            </div>
+                            <div class="flex-grow-1">
+                                <div class="d-flex justify-content-between">
+                                    <h6 class="fw-bold text-dark mb-0 small">Complaint Marked as Resolved</h6>
+                                    <span class="text-muted fw-bold" style="font-size: 10px;">42m</span>
+                                </div>
+                                <p class="text-muted fw-semibold mb-0" style="font-size: 11px;">23103235</p>
+                            </div>
+                        </div>
+
+                        <div class="notif-item">
+                            <div class="notif-icon-circle bg-primary bg-opacity-10 text-primary border border-primary border-opacity-25">
+                                <i class="fa-solid fa-laptop small"></i>
+                            </div>
+                            <div class="flex-grow-1">
+                                <div class="d-flex justify-content-between">
+                                    <h6 class="fw-bold text-dark mb-0 small">Laptop Found: Matches Report!</h6>
+                                    <span class="text-muted fw-bold" style="font-size: 10px;">46m</span>
+                                </div>
+                                <p class="text-muted fw-semibold mb-0" style="font-size: 11px;">3250lb # 120330</p>
+                            </div>
+                        </div>
+
+                        <div class="notif-item">
+                            <div class="notif-icon-circle bg-success bg-opacity-10 text-success border border-success border-opacity-25">
+                                <i class="fa-solid fa-leaf small"></i>
+                            </div>
+                            <div class="flex-grow-1">
+                                <div class="d-flex justify-content-between">
+                                    <h6 class="fw-bold text-dark mb-0 small">Reminder: Event Tomorrow</h6>
+                                    <span class="text-muted fw-bold" style="font-size: 10px;">48m</span>
+                                </div>
+                                <p class="text-muted fw-semibold mb-0" style="font-size: 11px;">31153205</p>
+                            </div>
+                        </div>
+
+                        <div class="notif-item">
+                            <div class="notif-icon-circle bg-primary text-white shadow-sm">
+                                <i class="fa-solid fa-bolt small"></i>
+                            </div>
+                            <div class="flex-grow-1">
+                                <div class="d-flex justify-content-between">
+                                    <h6 class="fw-bold text-dark mb-0 small">Stage Report!</h6>
+                                    <span class="text-muted fw-bold" style="font-size: 10px;">51m</span>
+                                </div>
+                                <p class="text-muted fw-semibold mb-0" style="font-size: 11px;">212195</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div style="height: 80px;"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
